@@ -45,5 +45,16 @@
         <img src="/images/map.png" alt="map">
         <img src="/images/road.png" alt="road">
     </div>
+    <script src="//t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+    <script>
+        const input = document.getElementById('address_kakao')
+        input.addEventListener('click',function (){
+            new kakao.Postcode({
+                oncomplete: function(data) {
+                    input.data
+                }
+            }).open();
+        })
+    </script>
 </body>
 </html>

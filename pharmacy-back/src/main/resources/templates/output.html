@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Pharmacy Recommendation System</title>
+    <style>
+        body {
+            width: 900px;
+            margin: 40px auto;
+        }
+        table {
+            width: 100%;
+            margin: 20px 0;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid lightgray;
+            text-align: left;
+        }
+        th {
+            background-color: whitesmoke;
+        }
+        img {
+            width: 100%;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Pharmacy Recommendation Results</h2>
+
+    <table>
+        <tr>
+            <th>약국명</th>
+            <th>전화번호</th>
+            <th>약국 주소</th>
+            <th>거리</th>
+            <th>길안내</th>
+            <th>로드뷰</th>
+        </tr>
+        <!-- 결과 없을 때 -->
+        <tr th:if="${#lists.isEmpty(outputList)}">
+            <td colspan="6">검색 결과가 없습니다.</td>
+        </tr>
+        <!-- 결과 있을 때 -->
+        <tr th:each="out : ${outputList}">
+            <td th:text="${out.pharmacyName}">약국명</td>
+            <td th:text="${out.phone}">전화번호</td>
+            <td th:text="${out.pharmacyAddress}">주소</td>
+            <td th:text="${out.distance}">거리</td>
+            <td><a th:href="${out.directionURL}">길안내</a></td>
+            <td><a th:href="${out.roadViewURL}">로드뷰</a></td>
+        </tr>
+    </table>
+
+    <a href="/">다시 검색</a>
+
+    <img src="/images/kakao.png" alt="kakao">
+</body>
+</html>

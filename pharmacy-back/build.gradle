@@ -22,7 +22,7 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
 	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
 	compileOnly 'org.projectlombok:lombok'
-	runtimeOnly 'com.microsoft.sqlserver:mssql-jdbc'
+	runtimeOnly 'com.mysql:mysql-connector-j'
 	annotationProcessor 'org.projectlombok:lombok'
 	testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
 	testImplementation 'org.springframework.boot:spring-boot-starter-thymeleaf-test'
@@ -34,13 +34,4 @@ dependencies {
 
 tasks.named('test') {
 	useJUnitPlatform()
-}
-dependencies {
-	// 기존 의존성들...
-
-	// 이 줄을 추가
-	runtimeOnly 'com.mysql:mysql-connector-j'
-
-	// 만약 mssql-jdbc가 있다면 삭제 (필요 없는 경우)
-	// runtimeOnly 'com.microsoft.sqlserver:mssql-jdbc'
 }

@@ -3,10 +3,9 @@ type PostcodDate = {
 }
 
 type PostcodeOptions = {
-  oncomplete: (data: PostcodDate) => VoidFunction
+  oncomplete: (data: PostcodDate) => void
 }
 
 declare const kakao: {
-  Postcode: new (option: PostcodeOptions) =>
-  {open:()=> void}
+  Postcode: new (option: PostcodeOptions) => { open: () => void }
 }

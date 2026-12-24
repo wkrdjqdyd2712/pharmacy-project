@@ -45,16 +45,16 @@
         </tr>
         <!-- 결과 있을 때 -->
         <tr th:each="out : ${outputList}">
-            <td th:text="${out.pharmacyName}">약국명</td>
+            <td th:text="${out.placeName}">약국명</td>
             <td th:text="${out.phone}">전화번호</td>
-            <td th:text="${out.pharmacyAddress}">주소</td>
+            <td th:text="${out.addressName}">주소</td>
             <td th:text="${out.distance}">거리</td>
             <td><a th:href="${out.directionURL}">길안내</a></td>
-            <td><a th:href="${out.roadViewURL}">로드뷰</a></td>
+            <td><a th:href="${out.loadViewURL}">로드뷰</a></td>
         </tr>
     </table>
 
-    <a href="/">다시 검색</a>
+    <a href="/ssr">다시 검색</a>
 
     <img src="/images/kakao.png" alt="kakao">
 </body>

@@ -11,4 +11,10 @@ export default defineConfig({
       '@': path.resolve(import.meta.dirname, './src'),
     },
   },
+  // axios가 요청 할 주소 : /api -> localhost:8080
+  server: {
+    proxy: {
+      '/api': 'http://localhost:8080',
+    },
+  },
 })

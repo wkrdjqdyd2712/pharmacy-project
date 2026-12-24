@@ -1,0 +1,30 @@
+$kind: http-request
+name: ""
+url: https://openapi.kric.go.kr/openapi/convenientInfo/stationInfo?serviceKey=convenientInfo&format=JSON&railOprIsttCd=KR&lnCd=1&stinCd=135&stinNm=용산
+method: GET
+queryParams:
+  - key: serviceKey
+    value: convenientInfo
+    disabled: false
+    description: ""
+  - key: format
+    value: JSON
+    disabled: false
+    description: ""
+  - key: railOprIsttCd
+    value: KR
+    disabled: false
+    description: ""
+  - key: lnCd
+    value: "1"
+    disabled: false
+    description: ""
+  - key: stinCd
+    value: "135"
+    disabled: false
+    description: ""
+  - key: stinNm
+    value: 용산
+    disabled: false
+    description: ""
+order: 1000

@@ -6,9 +6,11 @@ import com.my.pharmacy_back.dto.KakaoApiResponseDto;
 import com.my.pharmacy_back.dto.OutputDto;
 import com.my.pharmacy_back.service.KakaoAddressSearchService;
 import com.my.pharmacy_back.service.KakaoCategorySearchService;
+import com.my.pharmacy_back.service.PharmacyService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 
@@ -20,6 +22,8 @@ import java.util.List;
 public class PharmacyController {
     private final KakaoAddressSearchService kakaoAddressSearchService;
     private final KakaoCategorySearchService kakaoCategorySearchService;
+    private final PharmacyService pharmacyService;
+
     // ssr : Server Side Rendering
     @GetMapping("/ssr")
     public String mainForm() {
@@ -32,7 +36,7 @@ public class PharmacyController {
     }
 
     @PostMapping("/search")
-    public String searchAddress(InputDto dto) {
+    public String searchAddress(InputDto dto, Model model) {
         log.info("입력 한 주소 : {}", dto.getAddress());
         // 1. 주소 검색 API 호출
         KakaoApiResponseDto addressResult =  kakaoAddressSearchService.requestAddressSearch(dto.getAddress());
@@ -56,9 +60,16 @@ public class PharmacyController {
             log.info("약국명 : {}, 거리 : {}, 전화번호 : {}",
                     pharmacy.getPlaceName(), pharmacy.getDistance(), pharmacy.getPhone());
         }
+        // 얻어온 전체 리스트 저장
+        if ( ! result.getDocumentList().isEmpty()){
+            pharmacyService.saveAll(result.getDocumentList());
+        }
+
         // 출력용 Dto로 변환하기 - result 중 3개만...
         List<OutputDto> outputDtoList = kakaoCategorySearchService
                 .makeOutputDto(result.getDocumentList());
+        // output.html 에 보내기
+        model.addAttribute("outputList", outputDtoList);
         return "output";
     }
 }

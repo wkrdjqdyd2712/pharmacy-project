@@ -16,7 +16,7 @@ public class OutputDto {
     private String phone;
     private double longitude;
     private double latitude;
-    private double distance;
+    private String distance;
     // 길안내 url
     private String directionURL;
     // 로드뷰 url

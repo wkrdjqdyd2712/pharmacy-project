@@ -76,7 +76,7 @@ public class KakaoCategorySearchService {
                 .placeName(documentDto.getPlaceName())
                 .addressName(documentDto.getAddressName())
                 .phone(documentDto.getPhone())
-                .distance(Double.parseDouble(String.format("%.0f m", documentDto.getDistance())))
+                .distance(String.format("%.0f m", documentDto.getDistance()))
                 .directionURL(mapUrl)
                 .loadViewURL(roadUrl)
                 .build();
